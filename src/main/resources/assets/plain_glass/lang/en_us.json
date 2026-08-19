@@ -1,0 +1,13 @@
+{
+  "itemGroup.plain_glass": "Example Mod Tab",
+  "block.plain_glass.example_block": "Example Block",
+  "item.plain_glass.example_item": "Example Item",
+
+  "plain_glass.configuration.title": "Plain Glass Configs",
+  "plain_glass.configuration.section.plain_glass.common.toml": "Plain Glass Configs",
+  "plain_glass.configuration.section.plain_glass.common.toml.title": "Plain Glass Configs",
+  "plain_glass.configuration.items": "Item List",
+  "plain_glass.configuration.logDirtBlock": "Log Dirt Block",
+  "plain_glass.configuration.magicNumberIntroduction": "Magic Number Text",
+  "plain_glass.configuration.magicNumber": "Magic Number"
+}
