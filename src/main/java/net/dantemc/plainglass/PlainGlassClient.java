@@ -19,7 +19,5 @@ public class PlainGlassClient {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-        PlainGlass.LOGGER.info("HELLO FROM CLIENT SETUP");
-        PlainGlass.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
     }
 }

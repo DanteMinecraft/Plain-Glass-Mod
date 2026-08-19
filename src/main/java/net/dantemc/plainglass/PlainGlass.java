@@ -1,92 +1,129 @@
 package net.dantemc.plainglass;
 
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.StainedGlassBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.EnumMap;
+import java.util.Map;
+
+import static net.minecraft.world.item.Items.BLACK_STAINED_GLASS;
+import static net.minecraft.world.item.Items.PINK_STAINED_GLASS;
+
 @Mod(PlainGlass.MODID)
 public class PlainGlass {
+
     public static final String MODID = "plain_glass";
-    public static final Logger LOGGER = LogUtils.getLogger();
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
-    public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
-    public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
+    public static final DeferredRegister.Blocks BLOCKS =
+            DeferredRegister.createBlocks(MODID);
 
-    public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
-            .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
+    public static final DeferredRegister.Items ITEMS =
+            DeferredRegister.createItems(MODID);
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.plain_glass")) 
-            .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
-            .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get());
-            }).build());
+    // Creative Tab
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() != CreativeModeTabs.COLORED_BLOCKS) {
+            return;
+        }
+
+        ItemStack previous = PINK_STAINED_GLASS.getDefaultInstance();
+
+        for (DyeColor color : DyeColor.values()) {
+            ItemStack plainGlass =
+                    PLAIN_GLASS_ITEMS.get(color).get().getDefaultInstance();
+
+            event.insertAfter(
+                    previous,
+                    plainGlass,
+                    CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+            );
+
+            previous = plainGlass;
+        }
+    }
+
+    // Blocks
+
+    public static final Map<DyeColor, DeferredBlock<StainedGlassBlock>> PLAIN_GLASS = new EnumMap<>(DyeColor.class);
+
+    static {
+        for (DyeColor color : DyeColor.values()) {
+            PLAIN_GLASS.put(
+                    color,
+                    BLOCKS.register(
+                            color.getName() + "_stained_plain_glass",
+                            () -> new StainedGlassBlock(
+                                    color,
+                                    BlockBehaviour.Properties.ofFullCopy(
+                                            getVanillaGlass(color)
+                                    )
+                            )
+                    )
+            );
+        }
+    }
+
+    // Items
+    public static final Map<DyeColor, DeferredItem<BlockItem>> PLAIN_GLASS_ITEMS =
+            new EnumMap<>(DyeColor.class);
+
+    static {
+        for (DyeColor color : DyeColor.values()) {
+            String name = color.getName() + "_stained_plain_glass";
+
+            PLAIN_GLASS_ITEMS.put(
+                    color,
+                    ITEMS.registerSimpleBlockItem(
+                            name,
+                            PLAIN_GLASS.get(color)
+                    )
+            );
+        }
+    }
+
+    private static Block getVanillaGlass(DyeColor color) {
+        return switch (color) {
+            case WHITE -> Blocks.WHITE_STAINED_GLASS;
+            case ORANGE -> Blocks.ORANGE_STAINED_GLASS;
+            case MAGENTA -> Blocks.MAGENTA_STAINED_GLASS;
+            case LIGHT_BLUE -> Blocks.LIGHT_BLUE_STAINED_GLASS;
+            case YELLOW -> Blocks.YELLOW_STAINED_GLASS;
+            case LIME -> Blocks.LIME_STAINED_GLASS;
+            case PINK -> Blocks.PINK_STAINED_GLASS;
+            case GRAY -> Blocks.GRAY_STAINED_GLASS;
+            case LIGHT_GRAY -> Blocks.LIGHT_GRAY_STAINED_GLASS;
+            case CYAN -> Blocks.CYAN_STAINED_GLASS;
+            case PURPLE -> Blocks.PURPLE_STAINED_GLASS;
+            case BLUE -> Blocks.BLUE_STAINED_GLASS;
+            case BROWN -> Blocks.BROWN_STAINED_GLASS;
+            case GREEN -> Blocks.GREEN_STAINED_GLASS;
+            case RED -> Blocks.RED_STAINED_GLASS;
+            case BLACK -> Blocks.BLACK_STAINED_GLASS;
+        };
+    }
 
     public PlainGlass(IEventBus modEventBus, ModContainer modContainer) {
-        modEventBus.addListener(this::commonSetup);
 
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
-        CREATIVE_MODE_TABS.register(modEventBus);
-
-        NeoForge.EVENT_BUS.register(this);
-
         modEventBus.addListener(this::addCreative);
-
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        modEventBus.addListener(PlainGlassData::gatherData);
     }
 
-    private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("HELLO FROM COMMON SETUP");
-
-        if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
-            LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
-        }
-
-        LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
-
-        Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
-    }
-
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(EXAMPLE_BLOCK_ITEM);
-        }
-    }
-
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-        LOGGER.info("HELLO from server starting");
+    public static void gatherData(GatherDataEvent event) {
+        PlainGlassData.gatherData(event);
     }
 }
