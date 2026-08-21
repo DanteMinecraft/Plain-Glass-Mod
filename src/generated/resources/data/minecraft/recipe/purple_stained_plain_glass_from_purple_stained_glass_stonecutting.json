@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:purple_stained_glass"
+  },
+  "result": {
+    "count": 1,
+    "id": "plain_glass:purple_stained_plain_glass"
+  }
+}
