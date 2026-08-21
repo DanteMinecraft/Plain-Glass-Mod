@@ -41,7 +41,7 @@ public class PlainGlass {
 
         ItemStack previous = PINK_STAINED_GLASS.getDefaultInstance();
 
-        for (DyeColor color : DyeColor.values()) {
+        for (DyeColor color : CREATIVE_ORDER) {
             ItemStack plainGlass =
                     PLAIN_GLASS_ITEMS.get(color).get().getDefaultInstance();
 
@@ -94,6 +94,8 @@ public class PlainGlass {
         }
     }
 
+    //helpers
+
     private static Block getVanillaGlass(DyeColor color) {
         return switch (color) {
             case WHITE -> Blocks.WHITE_STAINED_GLASS;
@@ -114,6 +116,25 @@ public class PlainGlass {
             case BLACK -> Blocks.BLACK_STAINED_GLASS;
         };
     }
+
+    private static final DyeColor[] CREATIVE_ORDER = {
+            DyeColor.WHITE,
+            DyeColor.LIGHT_GRAY,
+            DyeColor.GRAY,
+            DyeColor.BLACK,
+            DyeColor.BROWN,
+            DyeColor.RED,
+            DyeColor.ORANGE,
+            DyeColor.YELLOW,
+            DyeColor.LIME,
+            DyeColor.GREEN,
+            DyeColor.CYAN,
+            DyeColor.LIGHT_BLUE,
+            DyeColor.BLUE,
+            DyeColor.PURPLE,
+            DyeColor.MAGENTA,
+            DyeColor.PINK
+    };
 
     public PlainGlass(IEventBus modEventBus, ModContainer modContainer) {
 

@@ -1,13 +1,18 @@
 {
-  "itemGroup.plain_glass": "Example Mod Tab",
-  "block.plain_glass.example_block": "Example Block",
-  "item.plain_glass.example_item": "Example Item",
-
-  "plain_glass.configuration.title": "Plain Glass Configs",
-  "plain_glass.configuration.section.plain_glass.common.toml": "Plain Glass Configs",
-  "plain_glass.configuration.section.plain_glass.common.toml.title": "Plain Glass Configs",
-  "plain_glass.configuration.items": "Item List",
-  "plain_glass.configuration.logDirtBlock": "Log Dirt Block",
-  "plain_glass.configuration.magicNumberIntroduction": "Magic Number Text",
-  "plain_glass.configuration.magicNumber": "Magic Number"
+  "block.plain_glass.white_stained_plain_glass": "White Stained Plain Glass",
+  "block.plain_glass.orange_stained_plain_glass": "Orange Stained Plain Glass",
+  "block.plain_glass.magenta_stained_plain_glass": "Magenta Stained Plain Glass",
+  "block.plain_glass.light_blue_stained_plain_glass": "Light Blue Stained Plain Glass",
+  "block.plain_glass.yellow_stained_plain_glass": "Yellow Stained Plain Glass",
+  "block.plain_glass.lime_stained_plain_glass": "Lime Stained Plain Glass",
+  "block.plain_glass.pink_stained_plain_glass": "Pink Stained Plain Glass",
+  "block.plain_glass.gray_stained_plain_glass": "Gray Stained Plain Glass",
+  "block.plain_glass.light_gray_stained_plain_glass": "Light Gray Stained Plain Glass",
+  "block.plain_glass.cyan_stained_plain_glass": "Cyan Stained Plain Glass",
+  "block.plain_glass.purple_stained_plain_glass": "Purple Stained Plain Glass",
+  "block.plain_glass.blue_stained_plain_glass": "Blue Stained Plain Glass",
+  "block.plain_glass.brown_stained_plain_glass": "Brown Stained Plain Glass",
+  "block.plain_glass.green_stained_plain_glass": "Green Stained Plain Glass",
+  "block.plain_glass.red_stained_plain_glass": "Red Stained Plain Glass",
+  "block.plain_glass.black_stained_plain_glass": "Black Stained Plain Glass"
 }
