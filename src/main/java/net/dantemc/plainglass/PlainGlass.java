@@ -96,7 +96,7 @@ public class PlainGlass {
 
     //helpers
 
-    private static Block getVanillaGlass(DyeColor color) {
+    public static Block getVanillaGlass(DyeColor color) {
         return switch (color) {
             case WHITE -> Blocks.WHITE_STAINED_GLASS;
             case ORANGE -> Blocks.ORANGE_STAINED_GLASS;
